@@ -1,0 +1,1150 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Clean Drive — Детейлинг & Автомойка</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0c0d0f;
+      color: #f4f2ed;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    :root {
+      --bg: #0c0d0f;
+      --bg-light: #15171a;
+      --text: #f4f2ed;
+      --muted: #a5a3a0;
+      --gold: #c9a574;
+      --border: rgba(255,255,255,0.14);
+    }
+
+    /* HEADER */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(8, 9, 10, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--gold);
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon span {
+      transform: rotate(45deg);
+      font-size: 20px;
+    }
+
+    .logo-text small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      font-weight: 400;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #ddd;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .phone {
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .phone strong {
+      display: block;
+    }
+
+    .phone span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(8,9,10,1) 0%,
+          rgba(8,9,10,.94) 38%,
+          rgba(8,9,10,.35) 75%,
+          rgba(8,9,10,.65) 100%
+        ),
+        url("https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=2000&q=85")
+        center / cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 70%,
+        var(--bg) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1400px;
+      margin: auto;
+      padding: 130px 5% 80px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      max-width: 700px;
+      font-size: clamp(44px, 6vw, 82px);
+      line-height: 1.02;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      max-width: 550px;
+      color: #c7c7c7;
+      font-size: 17px;
+      margin-bottom: 40px;
+    }
+
+    .features {
+      display: flex;
+      gap: 0;
+      margin-bottom: 42px;
+    }
+
+    .feature {
+      padding: 0 28px;
+      border-right: 1px solid var(--border);
+    }
+
+    .feature:first-child {
+      padding-left: 0;
+    }
+
+    .feature:last-child {
+      border: 0;
+    }
+
+    .feature-icon {
+      color: var(--gold);
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 17px 30px;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 100px 5%;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 45px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.1;
+    }
+
+    .section-label {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--bg);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      transition: 0.4s;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+    }
+
+    .service-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .img-1 {
+      background-image:
+        url("https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=800&q=80");
+    }
+
+    .img-2 {
+      background-image:
+        url("https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=800&q=80");
+    }
+
+    .img-3 {
+      background-image:
+        url("https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=80");
+    }
+
+    .img-4 {
+      background-image:
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80");
+    }
+
+    .service-info {
+      padding: 25px;
+    }
+
+    .service-info h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .service-info p {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 65px;
+    }
+
+    .price {
+      margin-top: 18px;
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .price span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ABOUT */
+
+    .about {
+      background: #111315;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 550px;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.3), transparent),
+        url("https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=85")
+        center / cover;
+    }
+
+    .about-content h2 {
+      font-size: clamp(35px, 4vw, 55px);
+      line-height: 1.1;
+      margin-bottom: 30px;
+    }
+
+    .about-content > p {
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .benefit {
+      display: flex;
+      gap: 15px;
+    }
+
+    .benefit-icon {
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .benefit h4 {
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* BOOKING */
+
+    .booking {
+      padding: 55px 5%;
+      background:
+        linear-gradient(rgba(15,16,17,.8), rgba(15,16,17,.8)),
+        url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=80")
+        center / cover;
+    }
+
+    .booking-inner {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .booking h2 {
+      font-size: 32px;
+    }
+
+    .booking p {
+      color: var(--muted);
+    }
+
+    /* REVIEWS */
+
+    .reviews {
+      background: var(--bg);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .review {
+      border: 1px solid var(--border);
+      padding: 30px;
+      background: var(--bg-light);
+    }
+
+    .review p {
+      color: #ccc;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .review-author {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .review-author strong {
+      font-size: 13px;
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: #111315;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-info {
+      padding: 60px;
+      background: #17191c;
+    }
+
+    .contact-info h2 {
+      font-size: 45px;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      margin-bottom: 25px;
+    }
+
+    .contact-item span {
+      color: var(--gold);
+      font-size: 11px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-item strong {
+      font-size: 18px;
+    }
+
+    .map {
+      min-height: 450px;
+      background:
+        linear-gradient(rgba(25,27,30,.65), rgba(25,27,30,.65)),
+        url("https://images.unsplash.com/photo-1524666041070-9c8769c314e?auto=format&fit=crop&w=1200&q=80")
+        center / cover;
+      display: grid;
+      place-items: center;
+    }
+
+    .map-pin {
+      padding: 20px 30px;
+      background: rgba(10,10,10,.85);
+      border: 1px solid var(--gold);
+      text-align: center;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 50px 5%;
+      background: #090a0b;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 1000px) {
+      nav {
+        display: none;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 400px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .header-inner {
+        padding: 14px 5%;
+      }
+
+      .phone {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .features {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .feature {
+        padding: 0;
+        border: 0;
+      }
+
+      .service-grid,
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head .btn {
+        margin-top: 20px;
+      }
+
+      .booking-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-info {
+        padding: 40px 25px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header>
+    <div class="header-inner">
+
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <span>◊</span>
+        </div>
+
+        <div class="logo-text">
+          CLEAN DRIVE
+          <small>детейлинг & автомойка</small>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#about">О нас</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="phone">
+        <strong>+7 (999) 123-45-67</strong>
+        <span>Ежедневно 08:00 — 22:00</span>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- HERO -->
+
+  <main id="home">
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          Профессиональная автомойка
+        </div>
+
+        <h1>
+          Чистый автомобиль —<br>
+          ваш стиль и забота
+        </h1>
+
+        <p>
+          Современное оборудование, премиальная химия
+          и внимание к деталям для безупречного результата.
+        </p>
+
+        <div class="features">
+
+          <div class="feature">
+            <div class="feature-icon">✦</div>
+            <strong>Безупречно<br>чисто</strong>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">◇</div>
+            <strong>Безопасно<br>для кузова</strong>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">◷</div>
+            <strong>Быстро<br>и качественно</strong>
+          </div>
+
+        </div>
+
+        <div class="hero-actions">
+
+          <a href="#booking" class="btn">
+            Записаться на мойку →
+          </a>
+
+          <div>
+            или позвоните нам<br>
+            <strong>+7 (999) 123-45-67</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section class="services" id="services">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div>
+            <div class="section-label">Наши услуги</div>
+            <h2>Комплексный уход<br>за вашим автомобилем</h2>
+          </div>
+
+          <a href="#booking" class="btn btn-outline">
+            Записаться онлайн →
+          </a>
+
+        </div>
+
+
+        <div class="service-grid">
+
+          <article class="service-card">
+
+            <div class="service-image img-1"></div>
+
+            <div class="service-info">
+              <h3>Комплексная мойка</h3>
+
+              <p>
+                Экстерьер и интерьер, мойка кузова,
+                протирка пластика.
+              </p>
+
+              <div class="price">
+                от 1 200 ₽
+              </div>
+            </div>
+
+          </article>
+
+
+          <article class="service-card">
+
+            <div class="service-image img-2"></div>
+
+            <div class="service-info">
+              <h3>Мойка Премиум</h3>
+
+              <p>
+                Глубокая мойка кузова, уход за дисками,
+                чернение резины.
+              </p>
+
+              <div class="price">
+                от 1 800 ₽
+              </div>
+            </div>
+
+          </article>
+
+
+          <article class="service-card">
+
+            <div class="service-image img-3"></div>
+
+            <div class="service-info">
+              <h3>Химчистка салона</h3>
+
+              <p>
+                Глубокая чистка салона, удаление
+                пятен и неприятных запахов.
+              </p>
+
+              <div class="price">
+                от 3 500 ₽
+              </div>
+            </div>
+
+          </article>
+
+
+          <article class="service-card">
+
+            <div class="service-image img-4"></div>
+
+            <div class="service-info">
+              <h3>Защитные покрытия</h3>
+
+              <p>
+                Нанесение воска, керамики
+                и защитных составов.
+              </p>
+
+              <div class="price">
+                от 4 500 ₽
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+
+      <div class="container about-grid">
+
+        <div class="about-image"></div>
+
+        <div class="about-content">
+
+          <div class="section-label">
+            Почему выбирают нас
+          </div>
+
+          <h2>
+            Качество,<br>
+            которому доверяют
+          </h2>
+
+          <p>
+            Мы относимся к каждому автомобилю так,
+            будто он наш собственный. Используем
+            профессиональную автохимию и современное
+            оборудование, чтобы сохранить идеальный
+            внешний вид вашего автомобиля.
+          </p>
+
+          <div class="benefits">
+
+            <div class="benefit">
+              <div class="benefit-icon">♙</div>
+              <div>
+                <h4>Профессионалы</h4>
+                <p>Опытная команда и внимание к каждой детали.</p>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="benefit-icon">♧</div>
+              <div>
+                <h4>Премиальная химия</h4>
+                <p>Только проверенные и безопасные средства.</p>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="benefit-icon">⚙</div>
+              <div>
+                <h4>Современное оборудование</h4>
+                <p>Новейшие технологии для идеальной чистоты.</p>
+              </div>
+            </div>
+
+            <div class="benefit">
+              <div class="benefit-icon">⌖</div>
+              <div>
+                <h4>Удобное расположение</h4>
+                <p>Удобный заезд, парковка и быстрый сервис.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BOOKING -->
+
+    <section class="booking" id="booking">
+
+      <div class="booking-inner">
+
+        <div>
+          <div class="section-label">Онлайн-запись</div>
+
+          <h2>
+            Выберите удобное время
+            и услугу
+          </h2>
+
+          <p>
+            Забронируйте визит в пару кликов.
+          </p>
+        </div>
+
+        <a href="tel:+79991234567" class="btn">
+          Записаться онлайн →
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- REVIEWS -->
+
+    <section class="reviews" id="reviews">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <div>
+            <div class="section-label">Отзывы клиентов</div>
+            <h2>Что о нас говорят</h2>
+          </div>
+
+        </div>
+
+
+        <div class="review-grid">
+
+          <article class="review">
+
+            <p>
+              Отличный сервис. Машина как новая,
+              всё быстро и качественно.
+              Персонал вежливый, рекомендую!
+            </p>
+
+            <div class="review-author">
+              <strong>Алексей С.</strong>
+              <span class="stars">★★★★★</span>
+            </div>
+
+          </article>
+
+
+          <article class="review">
+
+            <p>
+              Делаю химчистку только здесь.
+              Всегда идеальный результат
+              и приятная атмосфера.
+            </p>
+
+            <div class="review-author">
+              <strong>Марина К.</strong>
+              <span class="stars">★★★★★</span>
+            </div>
+
+          </article>
+
+
+          <article class="review">
+
+            <p>
+              Удобная запись, адекватные цены
+              и реально качественная мойка.
+              Спасибо!
+            </p>
+
+            <div class="review-author">
+              <strong>Дмитрий В.</strong>
+              <span class="stars">★★★★★</span>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACTS -->
+
+    <section class="contact" id="contacts">
+
+      <div class="container contact-grid">
+
+        <div class="contact-info">
+
+          <div class="section-label">
+            Контакты
+          </div>
+
+          <h2>
+            Приезжайте<br>
+            к нам
+          </h2>
+
+          <div class="contact-item">
+            <span>Телефон</span>
+            <strong>+7 (999) 123-45-67</strong>
+          </div>
+
+          <div class="contact-item">
+            <span>Адрес</span>
+            <strong>г. Москва, ул. Автомойная, 15</strong>
+          </div>
+
+          <div class="contact-item">
+            <span>Режим работы</span>
+            <strong>Ежедневно 08:00 — 22:00</strong>
+          </div>
+
+        </div>
+
+
+        <div class="map">
+
+          <div class="map-pin">
+            📍<br>
+            <strong>CLEAN DRIVE</strong><br>
+            г. Москва, ул. Автомойная, 15
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div>
+        <div class="logo">
+          <div class="logo-icon">
+            <span>◊</span>
+          </div>
+
+          <div class="logo-text">
+            CLEAN DRIVE
+            <small>детейлинг & автомойка</small>
+          </div>
+        </div>
+
+        <p style="margin-top: 20px;">
+          Мы делаем всё, чтобы ваш автомобиль
+          всегда выглядел безупречно.
+        </p>
+      </div>
+
+      <div>
+        <p>
+          © 2026 Clean Drive.<br>
+          Все права защищены.
+        </p>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- SIMPLE JAVASCRIPT -->
+
+  <script>
+
+    // Плавная прокрутка для внутренних ссылок
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+      link.addEventListener('click', function(e) {
+
+        const target = document.querySelector(
+          this.getAttribute('href')
+        );
+
+        if (target) {
+
+          e.preventDefault();
+
+          target.scrollIntoView({
+            behavior: 'smooth'
+          });
+
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
+```
